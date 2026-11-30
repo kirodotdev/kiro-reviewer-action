@@ -224,7 +224,7 @@ describe('inline comment body', () => {
       [finding({ severity: 'constructor' as never })],
       commentableLines(['--- a/src/a.ts', '+++ b/src/a.ts', '@@ -1,2 +1,2 @@', ' a', '+b', ''].join('\n')),
     );
-    expect(inline[0]!.body).toContain('_⚫ Unknown_ | _Blocking_');
+    expect(inline[0]!.body).toContain('⚫ Unknown | Blocking');
   });
 });
 
