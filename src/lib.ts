@@ -137,7 +137,7 @@ function tagLine(f: Finding): string {
   const parts = [kind, severityLabel(f)];
   if (Object.hasOwn(CATEGORY, f.category)) parts.push(CATEGORY[f.category]!);
   if (f.blocking) parts.push('Blocking');
-  return parts.map((p) => `_${p}_`).join(' | ');
+  return parts.join(' | ');
 }
 
 export const FINDING_ID_RE = /^f-[0-9a-f]{16}$/;

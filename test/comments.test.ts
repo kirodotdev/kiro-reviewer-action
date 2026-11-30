@@ -112,7 +112,7 @@ describe('Rich review comment: inline comment', () => {
     const b = body(finding({ suggestion: SQL_SUGGESTION }));
     const lines = b.split('\n');
     expect(lines[0]).toBe('<!-- kiro-finding:f-0000000000000001 -->');
-    expect(lines[1]).toBe('_⚠️ Potential issue_ | _🔴 Critical_ | _Security_ | _Blocking_');
+    expect(lines[1]).toBe('⚠️ Potential issue | 🔴 Critical | Security | Blocking');
     expect(b).toContain('**SQL injection via string concatenation of orderId.**');
     expect(b).toContain('<details><summary>🛠️ Suggested fix</summary>');
     expect(b).toContain('```ts\ninterface Db {\n  query(sql: string, params?: unknown[]): Promise<unknown[]>;\n}');
@@ -130,10 +130,10 @@ describe('Rich review comment: inline comment', () => {
 
   it('labels nits and non-blocking findings, and ignores unknown categories', () => {
     expect(body(finding({ severity: 'nit', blocking: false, category: 'style' })).split('\n')[1]).toBe(
-      '_🧹 Nitpick_ | _⚪ Nit_',
+      '🧹 Nitpick | ⚪ Nit',
     );
     expect(body(finding({ severity: 'medium', blocking: false, category: 'performance' })).split('\n')[1]).toBe(
-      '_💡 Suggestion_ | _🟡 Medium_ | _Performance_',
+      '💡 Suggestion | 🟡 Medium | Performance',
     );
   });
 
