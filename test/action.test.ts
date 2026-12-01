@@ -239,7 +239,7 @@ describe('summary and comment rendering', () => {
 
   it('renders an unknown severity as unknown in an inline comment', () => {
     const { inline } = splitFindings([finding({ severity: '[x](http://y)' as never })], commentableLines(DIFF));
-    expect(inline[0]!.body).toContain('_⚫ Unknown_ | _Blocking_');
+    expect(inline[0]!.body).toContain('⚫ Unknown | Blocking');
     expect(inline[0]!.body).not.toContain('http://y');
   });
 });
