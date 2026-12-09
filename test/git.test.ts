@@ -145,7 +145,7 @@ describe('collectRepo', () => {
 
   it('falls back to 6 lines of context when the 50-line diff is over the diff size limit', async () => {
     const r = repo();
-    const lines = Array.from({ length: 60_000 }, (_, i) => `export const v${i + 1} = ${i + 1};`);
+    const lines = Array.from({ length: 9_000 }, (_, i) => `export const v${i + 1} = ${i + 1};`);
     write(r, 'src/big.ts', lines.join('\n') + '\n');
     git(r, 'add', '-A');
     git(r, 'commit', '-q', '-m', 'add big');
@@ -164,7 +164,7 @@ describe('collectRepo', () => {
 
   it('falls back to 3 lines of context when the 6-line diff is also over the diff size limit', async () => {
     const r = repo();
-    const lines = Array.from({ length: 60_000 }, (_, i) => `export const v${i + 1} = ${i + 1};`);
+    const lines = Array.from({ length: 11_000 }, (_, i) => `export const v${i + 1} = ${i + 1};`);
     write(r, 'src/big.ts', lines.join('\n') + '\n');
     git(r, 'add', '-A');
     git(r, 'commit', '-q', '-m', 'add big');

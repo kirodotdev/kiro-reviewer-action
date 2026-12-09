@@ -1396,7 +1396,11 @@ import path2 from "node:path";
 var MAX_CONTEXT_ROUNDS_PER_REVIEW = 2;
 var LIMITS = {
   requestBytes: 2e6,
-  diffBytes: 1e6,
+  /**
+   * The service rejects a longer `diff` with `VALIDATION_ERROR`, so this is also the ceiling
+   * `collectDiff` narrows its context tiers against.
+   */
+  diffBytes: 2e5,
   diffFiles: 50,
   diffChangedLines: 8e3,
   contextFiles: 20,

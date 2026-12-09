@@ -12,7 +12,11 @@ export const MAX_CONTEXT_ROUNDS_PER_REVIEW = 2;
  */
 export const LIMITS = {
   requestBytes: 2_000_000,
-  diffBytes: 1_000_000,
+  /**
+   * The service rejects a longer `diff` with `VALIDATION_ERROR`, so this is also the ceiling
+   * `collectDiff` narrows its context tiers against.
+   */
+  diffBytes: 200_000,
   diffFiles: 50,
   diffChangedLines: 8_000,
   contextFiles: 20,
